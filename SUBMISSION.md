@@ -6,10 +6,10 @@ three items below are ready.)
 
 ## The three required items
 
-- [ ] **GitHub repo (public):** `https://github.com/ishwarsoni/________`
+- [x] **GitHub repo (public):** https://github.com/ishwarsoni/pulsepoll-live-polling
   - Push this folder as its own repo. Confirm no `.env` files are included
     (`.gitignore` already excludes them) and the repo is set to Public.
-- [ ] **Live deployed link:** `https://________.vercel.app`
+- [x] **Live deployed link:** https://pulsepoll-live-polling.vercel.app (backend https://pulsepoll-api-p9ej.onrender.com, health /health verified live 21 Dec 2026)
   - Frontend on Vercel (root directory `frontend`, `VITE_API_URL` set to the
     backend URL), backend on Render (`render.yaml` blueprint), MongoDB Atlas
     M0, Upstash Redis. Steps in `README.md` → Deployment.
@@ -46,8 +46,8 @@ Subject: Developer Internship Task Submission — Ishwar Soni
 > shares the link, and the audience votes while results update in real
 > time on everyone's screen without refreshing.
 >
-> - **GitHub repo:** <paste public repo link>
-> - **Live link:** <paste deployed link>
+> - **GitHub repo:** https://github.com/ishwarsoni/pulsepoll-live-polling
+> - **Live link:** https://pulsepoll-live-polling.vercel.app
 > - **Video (3–5 min):** <paste unlisted YouTube / Drive link>
 >
 > The stack is exactly as required: React frontend, Go (Gin) backend,

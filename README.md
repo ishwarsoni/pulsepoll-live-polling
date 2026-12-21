@@ -7,6 +7,8 @@ come in — no refresh, for anyone watching.
 
 Built for the HCL GUVI developer internship task.
 
+**Live:** https://pulsepoll-live-polling.vercel.app · **API:** https://pulsepoll-api-p9ej.onrender.com/health
+
 ## Tech stack
 
 | Layer    | Technology                          | What it does here |
