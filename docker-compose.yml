@@ -1,0 +1,46 @@
+# Local development stack: MongoDB + Redis + backend.
+# The frontend runs with `npm run dev` in frontend/ (Vite hot reload),
+# or build it and serve frontend/dist from any static host.
+#
+#   docker compose up --build
+#
+# Then open http://localhost:5173 after starting the frontend.
+services:
+  mongo:
+    image: mongo:8
+    container_name: pulsepoll-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: pulsepoll-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  backend:
+    build: ./backend
+    container_name: pulsepoll-backend
+    depends_on:
+      - mongo
+      - redis
+    environment:
+      PORT: "8080"
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: pulsepoll
+      REDIS_URL: redis://redis:6379
+      # Local-only value. In production set a long random JWT_SECRET
+      # in the host's environment settings — never commit a real one.
+      JWT_SECRET: local-dev-secret-change-me
+      FRONTEND_ORIGIN: http://localhost:5173
+    ports:
+      - "8080:8080"
+
+volumes:
+  mongo-data:
+  redis-data:
